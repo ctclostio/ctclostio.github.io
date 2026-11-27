@@ -643,7 +643,7 @@ function App() {
         <section className="section-shell case-study-section" id="case-studies">
           <div className="section-heading row-heading">
             <div><span className="eyebrow">03 / Notes from the process</span><h2>Roadmaps! So many roadmaps, so many roads</h2></div>
-            <p>The decisions, the moving parts,<br />and the next things to try.</p>
+            <p>The decisions, the moving parts,{" "}<br />and the next things to try.</p>
           </div>
           <div className="case-study-stack">
             {caseStudies.map((caseStudy) => <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />)}

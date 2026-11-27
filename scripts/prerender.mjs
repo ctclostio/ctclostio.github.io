@@ -28,7 +28,7 @@ try {
         description: page.post.description, datePublished: page.post.date,
         author: { '@type': 'Person', name: 'Clayton Clostio', url: siteUrl },
         url: siteUrl + page.path, mainEntityOfPage: siteUrl + page.path,
-        image: `${siteUrl}/og/cover.svg`,
+        image: `${siteUrl}/og/cover.png`,
       } : { '@context': 'https://schema.org', '@type': 'Blog', name: 'Hannadio — The notebook', url: `${siteUrl}/blog/`, description: blogDescription };
       html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => page.noindex ? '' : `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`);
     }
