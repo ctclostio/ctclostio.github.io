@@ -25,7 +25,7 @@ Describe the experiment.
 
 What worked, what surprised you, and what still needs figuring out?
 
-## Next on the workbench
+## Next
 
 What will you try next?
 `;

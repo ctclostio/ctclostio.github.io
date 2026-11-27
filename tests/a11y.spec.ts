@@ -16,7 +16,7 @@ test('keyboard navigation reaches the work and working contact route', async ({ 
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Come have a look' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'See the projects' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#featured$/);
   await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/ctclostio');
@@ -32,11 +32,11 @@ test('filters, empty state, and a random discovery remain usable', async ({ page
   await expect(cards).toHaveCount(3);
   await page.getByRole('searchbox').fill('a project that does not exist');
   await expect(cards).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'No discoveries in this drawer.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No projects match.' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all projects' }).click();
   await expect(cards).toHaveCount(allCount);
   await expect(page.getByRole('searchbox')).toHaveValue('');
-  await page.getByRole('button', { name: 'Pick a rabbit hole' }).click();
+  await page.getByRole('button', { name: 'Random project' }).click();
   await expect(cards).toHaveCount(1);
   await expect(page.getByRole('searchbox')).not.toHaveValue('');
 });
@@ -46,9 +46,9 @@ test('notebook responds to the keyboard and respects reduced motion', async ({ p
   await page.goto('/');
   const planet = page.locator('.orbit-planet').first();
   const before = await planet.getAttribute('style');
-  await page.getByRole('button', { name: 'Nudge the universe' }).focus();
+  await page.getByRole('button', { name: 'Advance the orbits' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.notebook-note')).toHaveText('A little momentum goes a long way.');
+  await expect(page.locator('.notebook-note')).toHaveText('The inner planet moves fastest. That much is accurate.');
   await expect(planet).not.toHaveAttribute('style', before!);
   expect(await planet.evaluate((element) => getComputedStyle(element).transitionDuration)).toBe('0s');
 });
@@ -69,8 +69,8 @@ for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole('button', { name: 'Nudge the universe' }).click();
-    await expect(page.locator('.notebook-note')).toHaveText('A little momentum goes a long way.');
+    await page.getByRole('button', { name: 'Advance the orbits' }).click();
+    await expect(page.locator('.notebook-note')).toHaveText('The inner planet moves fastest. That much is accurate.');
     if (width === 390) {
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact ?? ''))).toEqual([]);

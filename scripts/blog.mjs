@@ -4,7 +4,7 @@ import MarkdownIt from 'markdown-it';
 import { parseDocument } from 'yaml';
 
 export const siteUrl = 'https://ctclostio.github.io';
-export const blogDescription = 'Project updates, small discoveries, and notes from the workbench of Clayton Clostio.';
+export const blogDescription = 'Write-ups of fixes, changes, and experiments on Clayton Clostio’s projects.';
 const contentDirectory = resolve('content/blog');
 
 export function escapeHtml(value) {

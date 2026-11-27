@@ -78,11 +78,11 @@ function Star({ x, y, size = 9 }: { x: number; y: number; size?: number }) {
 
 function OrbitNotebook() {
   const [nudges, setNudges] = useState(0);
-  const notes = ['A small system. A lot to get curious about.', 'A little momentum goes a long way.', 'Some ideas just need another orbit.', 'Still going around in very interesting circles.'];
+  const notes = ['Three planets, three speeds.', 'The inner planet moves fastest. That much is accurate.', 'Everything else here is a doodle.', 'GoStarMap does this with a Kepler solver.'];
 
   return (
     <figure className="orbit-notebook">
-      <div className="notebook-label"><span>Fig. 01 — A wandering mind</span><span aria-hidden="true"><ForgeMark /></span></div>
+      <div className="notebook-label"><span>Fig. 01 — Three planets, one sun</span><span aria-hidden="true"><ForgeMark /></span></div>
       <svg className="orbit-drawing" viewBox="0 0 540 420" role="img" aria-label="An illustrated solar system with three planets. Use the nudge button to move them along their orbits.">
         <g fill="none" stroke="currentColor" strokeWidth="1.5">
           <ellipse cx="270" cy="206" rx="97" ry="55" transform="rotate(-22 270 206)" />
@@ -109,21 +109,15 @@ function OrbitNotebook() {
               </g>
             );
           })}
-          <path d="M342 34q-39-21-72 15m1-9-1 9 10-1" />
           <path d="M73 349l28-17 27 18-8 31-31 1zM73 349l47 32-19-49-12 50 39-32z" fill="#f4e6c7" strokeLinejoin="round" />
-          <path d="M380 350q23 0 33-15m-9 3 9-3-1 9" />
         </g>
-        <g className="drawing-handwriting" fill="currentColor">
-          <text x="348" y="24" transform="rotate(5 348 24)">what if...?</text>
-          <text x="153" y="394" transform="rotate(-4 153 394)">side quests welcome</text>
-        </g>
-        <text x="365" y="377" className="drawing-caption" fill="currentColor">NOT TO SCALE. OBVIOUSLY.</text>
+        <text x="365" y="377" className="drawing-caption" fill="currentColor">NOT TO SCALE.</text>
       </svg>
       <figcaption>
         <span className="notebook-note" aria-live="polite">{notes[nudges % notes.length]}</span>
-        <button className="nudge-button" type="button" onClick={() => setNudges((value) => value + 1)}>Nudge the universe <span aria-hidden="true">↗</span></button>
+        <button className="nudge-button" type="button" onClick={() => setNudges((value) => value + 1)}>Advance the orbits <span aria-hidden="true">↗</span></button>
       </figcaption>
-      <span className="notebook-footnote">a doodle for <a href="#case-study-gostarmap">GoStarMap</a> · orbital accuracy sold separately</span>
+      <span className="notebook-footnote">a doodle of <a href="#case-study-gostarmap">GoStarMap</a>, which uses real orbital elements</span>
     </figure>
   );
 }
@@ -131,7 +125,7 @@ function OrbitNotebook() {
 function ProjectSketch({ name }: { name: string }) {
   return (
     <div className={`project-sketch sketch-${name.toLowerCase()}`} aria-hidden="true">
-      <span className="sketch-label">{name === 'GoStarMap' ? '01 / A LITTLE UNIVERSE' : name === 'SmolDungeon' ? '02 / DOWN THE RABBIT HOLE' : '03 / UNDER THE HOOD'}</span>
+      <span className="sketch-label">{name === 'GoStarMap' ? '01 / SOLAR SYSTEM' : name === 'SmolDungeon' ? '02 / DUNGEON CRAWLER' : '03 / SECURITY SCANNER'}</span>
       <svg viewBox="0 0 340 180" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         {name === 'GoStarMap' ? <>
           <ellipse cx="171" cy="92" rx="119" ry="43" transform="rotate(-18 171 92)" strokeDasharray="3 5" />
@@ -262,7 +256,7 @@ function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
       <div className="case-study__details" id={`notes-${caseStudy.slug}`} hidden={!expanded}>
         <div className="case-study__meta">
           <div>
-            <span>Proof</span>
+            <span>In short</span>
             <ul className="case-proof-list">
               {caseStudy.proofPoints.map((item) => (
                 <li key={item}>{item}</li>
@@ -421,8 +415,8 @@ function SiteHeader({ blog = false }: { blog?: boolean }) {
         <span>Hannadio’s Forge<span className="brand-caption">THE WORKSHOP OF CLAYTON CLOSTIO</span></span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="/#featured">The work</a>
-        <a href="/#about">The human</a>
+        <a href="/#featured">Projects</a>
+        <a href="/#about">About</a>
         <a href="/#case-studies">Roadmaps</a>
         <a href="/blog/" aria-current={blog ? 'page' : undefined}>Blog</a>
         <a className="nav-cta" href={githubUrl} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -435,7 +429,7 @@ function SiteFooter() {
   return (
     <footer className="site-footer section-shell">
       <span>© {new Date().getFullYear()} Clayton Clostio <span aria-hidden="true"><ForgeMark /></span> Hannadio</span>
-      <span>Made with curiosity. Occasionally, a plan.</span>
+      <span>Built with React, TypeScript, and Vite.</span>
       <div className="footer-links"><a href="/feed.xml">RSS feed</a><a href="#main-content">Back to the top ↑</a></div>
     </footer>
   );
@@ -456,7 +450,6 @@ function NotebookSketch() {
         <Star x={249} y={142} size={12} /><Star x={41} y={93} size={8} />
         <path d="M236 34q20-11 28 1m-4-9 4 9-10 3" />
       </svg>
-      <span className="handwritten">in progress, on purpose.</span>
     </div>
   );
 }
@@ -489,20 +482,20 @@ function BlogIndex() {
       <SiteHeader blog />
       <main id="main-content" className="section-shell blog-page">
         <section className="blog-hero" aria-labelledby="blog-title">
-          <div><span className="eyebrow">Hannadio / The notebook</span><h1 id="blog-title">Notes from<br /><em>the workbench.</em></h1><p>Small discoveries, experiments in progress, and the occasional useful wrong turn. A place for the bits between the milestones.</p><a className="text-link" href="/feed.xml">Follow along with RSS <span aria-hidden="true">↗</span></a></div>
+          <div><span className="eyebrow">Hannadio / The notebook</span><h1 id="blog-title">The<br /><em>notebook.</em></h1><p>Write-ups of fixes, changes, and experiments on the projects. Newest first.</p><a className="text-link" href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a></div>
           <NotebookSketch />
         </section>
         <section className="blog-archive" aria-labelledby="archive-title">
           <div className="blog-controls">
-            <h2 id="archive-title">All the scribbles.</h2>
-            <label className="search-box"><span>Search the notebook</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="A project, an idea, a rabbit hole…" /></label>
+            <h2 id="archive-title">All entries.</h2>
+            <label className="search-box"><span>Search the notebook</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Title, project, or tag…" /></label>
             <label className="project-select"><span>Project</span><select value={project} onChange={(event) => setProject(event.target.value)}><option>All projects</option>{projectNames.map((name) => <option key={name}>{name}</option>)}</select></label>
           </div>
-          <p className="result-count" role="status">{filtered.length} {filtered.length === 1 ? 'entry' : 'entries'} in the notebook</p>
+          <p className="result-count" role="status">{filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}</p>
           <div className="notebook-entries">{filtered.map((post) => <BlogEntry key={post.slug} post={post} />)}</div>
-          {!filtered.length ? <div className="empty-state"><span aria-hidden="true"><ForgeMark /></span><h3>{posts.length ? 'That page is still blank.' : 'A fresh page, waiting for a story.'}</h3><p>{posts.length ? 'Try another search or wander through all the notes.' : 'Notes from the next experiment will land here.'}</p>{posts.length ? <button className="button secondary" onClick={() => { setSearch(''); setProject('All projects'); }}>Show all entries</button> : <a className="button secondary" href="/#projects">Explore the projects</a>}</div> : null}
+          {!filtered.length ? <div className="empty-state"><span aria-hidden="true"><ForgeMark /></span><h3>{posts.length ? 'No entries match.' : 'No entries yet.'}</h3><p>{posts.length ? 'Try another search or clear the filters.' : 'The first one will show up here.'}</p>{posts.length ? <button className="button secondary" onClick={() => { setSearch(''); setProject('All projects'); }}>Show all entries</button> : <a className="button secondary" href="/#projects">Explore the projects</a>}</div> : null}
         </section>
-        <div className="blog-colophon"><span className="handwritten">More notes as the experiments continue.</span><a className="text-link" href="/#projects">Back to the workbench ↗</a></div>
+        <div className="blog-colophon"><a className="text-link" href="/#projects">Back to the projects ↗</a></div>
       </main>
       <SiteFooter />
     </>
@@ -535,13 +528,12 @@ function BlogArticle({ post }: { post: BlogPost }) {
             <aside className="article-margin" aria-label="Article navigation">
               {post.headings.length ? <nav aria-label="In this entry"><span className="eyebrow">In this entry</span>{post.headings.map((heading) => <a key={heading.id} href={`#${heading.id}`}>{heading.text}</a>)}</nav> : null}
               {projectHref ? <a className="text-link" href={projectHref}>Explore {post.project} ↗</a> : null}
-              <span className="handwritten">a note from<br />the workbench.</span>
             </aside>
           </div>
         </article>
         <nav className="article-pagination" aria-label="More notebook entries">
           {newer ? <a href={postUrl(newer.slug)}><span className="eyebrow">← Newer note</span>{newer.title}</a> : <a className="text-link" href="/blog/">← All entries</a>}
-          {older ? <a href={postUrl(older.slug)}><span className="eyebrow">Older note →</span>{older.title}</a> : <a className="text-link" href="/feed.xml">Follow the next experiment via RSS ↗</a>}
+          {older ? <a href={postUrl(older.slug)}><span className="eyebrow">Older note →</span>{older.title}</a> : <a className="text-link" href="/feed.xml">Subscribe via RSS ↗</a>}
         </nav>
       </main>
       <SiteFooter />
@@ -550,7 +542,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
 }
 
 function MissingPage() {
-  return <><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><main id="main-content" className="section-shell missing-page"><span className="eyebrow">404 / An unexpected detour</span><h1>This page<br /><em>wandered off.</em></h1><p>There’s still plenty to explore back at the workshop.</p><a className="button primary" href="/blog/">Back to the notebook ↗</a><a className="text-link" href="/">Visit the portfolio</a></main><SiteFooter /></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><main id="main-content" className="section-shell missing-page"><span className="eyebrow">404 / Page not found</span><h1>Nothing<br /><em>at this URL.</em></h1><p>The page may have moved, or it never existed.</p><a className="button primary" href="/blog/">Back to the notebook ↗</a><a className="text-link" href="/">Visit the portfolio</a></main><SiteFooter /></>;
 }
 
 function App() {
@@ -591,33 +583,31 @@ function App() {
       <main id="main-content">
         <section className="hero section-shell" aria-labelledby="hero-title">
           <div className="hero__copy">
-            <div className="eyebrow hero-eyebrow"><span className="little-spark" aria-hidden="true"><ForgeMark /></span> A small corner of the internet, made by hand</div>
-            <h1 id="hero-title">Serious curiosity -<br /><em>Odd little</em><br />creations.</h1>
-            <p>I’m Clayton. I build tiny universes, send adventurers into dungeons, and write tools for the things I’d rather not do twice.</p>
-            <p className="hero-aside">Sometimes in that order. Usually in Go, Python, or Rust.</p>
+            <div className="eyebrow hero-eyebrow"><span className="little-spark" aria-hidden="true"><ForgeMark /></span> Side projects by an IT systems engineer</div>
+            <h1 id="hero-title">I make games,<br /><em>simulations,</em><br />and small tools.</h1>
+            <p>I’m Clayton. Most of what’s here started as a question: how are orbits computed, can a local model run a dungeon, why is this PDF too big to upload.</p>
+            <p className="hero-aside">Mostly Go, Python, and Rust.</p>
             <div className="hero__actions">
-              <a className="button primary" href="#featured" onClick={() => trackEvent('hero_cta_click', { cta: 'featured' })}>Come have a look <span aria-hidden="true">↘</span></a>
-              <button className="text-button surprise-button" type="button" onClick={chooseProject}><span aria-hidden="true">⚄</span> Pick a rabbit hole</button>
+              <a className="button primary" href="#featured" onClick={() => trackEvent('hero_cta_click', { cta: 'featured' })}>See the projects <span aria-hidden="true">↘</span></a>
+              <button className="text-button surprise-button" type="button" onClick={chooseProject}><span aria-hidden="true">⚄</span> Random project</button>
             </div>
-            <span className="handwritten hero-note">follow the curiosity. see what happens.</span>
           </div>
           <OrbitNotebook />
         </section>
 
         <div className="section-shell interest-strip" aria-label="Things I build">
-          <span className="eyebrow">CURRENT ORBITS</span>
-          {['Little worlds', 'Local AI', 'Cosmic detours', 'Useful contraptions'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
+          <span className="eyebrow">WHAT’S HERE</span>
+          {['Terminal games', 'Local AI', 'Astronomy sims', 'Utilities'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
         </div>
 
         <section className="section-shell featured-section" id="featured">
           <div className="section-heading row-heading">
-            <div><span className="eyebrow">01 / Selected experiments</span><h2>A few things from the workbench.</h2></div>
+            <div><span className="eyebrow">01 / Featured</span><h2>Three to start with.</h2></div>
             <a className="text-link" href="#projects">All {projects.length} projects <span aria-hidden="true">↗</span></a>
           </div>
           <div className="featured-grid">
             {selectedProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
           </div>
-          <p className="handwritten shelf-note">a little whimsy, a healthy dose of “why not”</p>
         </section>
 
         <section className="section-shell about-section" id="about">
@@ -628,22 +618,20 @@ function App() {
               <Star x={189} y={31} size={11} /><Star x={38} y={98} size={8} />
               <path d="M103 91l-10 10 10 10m20-20 10 10-10 10m-8-23-5 26" />
             </svg>
-            <span className="handwritten">one more experiment...</span>
           </div>
           <div className="about-copy">
-            <span className="eyebrow">02 / The human behind the tabs</span>
-            <h2>Hi, I’m Clayton.<br />Perpetually curious.</h2>
-            <p>I’m an IT systems engineer who keeps finding reasons to make things. A solar system you can fly through. A dungeon that remembers your last visit. A script that makes a tedious afternoon a little shorter.</p>
-            <p>This is where those detours live: games, simulations, local AI experiments, and useful tools. Some are practical. Some start with “I wonder if…” All give me something new to figure out.</p>
+            <span className="eyebrow">02 / About</span>
+            <h2>I’m Clayton.</h2>
+            <p>I’m an IT systems engineer. I write software to understand how things work and to stop doing tedious jobs by hand: a solar system you can fly through, a terminal dungeon with save files, a script that splits a PDF to fit an upload limit.</p>
+            <p>Some of it is practical. Some of it exists because I wanted to know whether it could be done. The case studies below cover how three of the projects are built, and the blog covers specific fixes.</p>
             <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">You’ll find me on GitHub as ctclostio <span aria-hidden="true">↗</span></a>
           </div>
-          <span className="about-margin" aria-hidden="true">KEEP ASKING GOOD QUESTIONS.</span>
         </section>
 
         <section className="section-shell case-study-section" id="case-studies">
           <div className="section-heading row-heading">
-            <div><span className="eyebrow">03 / Notes from the process</span><h2>Roadmaps! So many roadmaps, so many roads</h2></div>
-            <p>The decisions, the moving parts,{" "}<br />and the next things to try.</p>
+            <div><span className="eyebrow">03 / Case studies</span><h2>Roadmaps! So many roadmaps, so many roads</h2></div>
+            <p>How three projects are built,{" "}<br />and what’s next for each.</p>
           </div>
           <div className="case-study-stack">
             {caseStudies.map((caseStudy) => <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />)}
@@ -652,9 +640,9 @@ function App() {
 
         <section className="section-shell index-section" id="projects">
           <div className="section-heading row-heading">
-            <div><span className="eyebrow">04 / The curiosity cabinet</span><h2>There’s more in the drawers.</h2></div>
+            <div><span className="eyebrow">04 / All projects</span><h2>Everything, searchable.</h2></div>
             <label className="search-box">
-              <span>Find something interesting</span>
+              <span>Search projects</span>
               <input value={query} type="search" onChange={(event) => setQuery(event.target.value)}
                 onBlur={() => { if (query.trim()) trackEvent('search_used', { query: query.trim().toLowerCase() }); }}
                 placeholder="Try astronomy, Python, games…" />
@@ -671,26 +659,26 @@ function App() {
             {filteredProjects.map((project) => <ProjectCard key={project.name} project={project} compact />)}
           </div>
           {filteredProjects.length === 0 ? (
-            <div className="empty-state"><span aria-hidden="true">⌕</span><h3>No discoveries in this drawer.</h3><p>Try a different word, or open the whole cabinet.</p><button className="button secondary" type="button" onClick={clearFilters}>Show all projects</button></div>
+            <div className="empty-state"><span aria-hidden="true">⌕</span><h3>No projects match.</h3><p>Try a different word or clear the filters.</p><button className="button secondary" type="button" onClick={clearFilters}>Show all projects</button></div>
           ) : null}
         </section>
 
         <section className="section-shell home-blog-section" aria-labelledby="home-blog-title">
           <div className="section-heading row-heading">
-            <div><span className="eyebrow">05 / The notebook</span><h2 id="home-blog-title">The bits between the milestones.</h2></div>
+            <div><span className="eyebrow">05 / Blog</span><h2 id="home-blog-title">Recent notes.</h2></div>
             <a className="text-link" href="/blog/">Visit the blog <span aria-hidden="true">↗</span></a>
           </div>
-          <p className="blog-introduction">Small discoveries, experiments in progress, and the occasional useful wrong turn.</p>
-          {posts.length ? <div className="notebook-entries">{posts.slice(0, 2).map((post) => <BlogEntry key={post.slug} post={post} />)}</div> : <p className="handwritten">A fresh page. The next experiment starts here.</p>}
+          <p className="blog-introduction">Write-ups of specific fixes and changes to the projects above.</p>
+          {posts.length ? <div className="notebook-entries">{posts.slice(0, 2).map((post) => <BlogEntry key={post.slug} post={post} />)}</div> : <p>No posts yet.</p>}
         </section>
 
         <section className="section-shell cta-panel" id="contact">
           <div>
-            <span className="eyebrow">06 / Leave a little room for the unexpected</span>
-            <h2>Got a curious idea?<br /><em>Pull up a chair.</em></h2>
-            <p>A strange simulation, a useful little tool, a game that probably shouldn’t run in a terminal. I’d love to see what you’re working on.</p>
+            <span className="eyebrow">06 / Contact</span>
+            <h2>Questions or ideas?<br /><em>Open an issue.</em></h2>
+            <p>Bug reports, questions, and suggestions are welcome on any of the repos.</p>
           </div>
-          {contactEndpoint ? <ContactForm /> : <div className="contact-note"><span className="handwritten">Good things start with<br />“hey, what if we…”</span><a className="button primary" href={githubUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('final_cta_click', { cta: 'github_profile' })}>Find me on GitHub <span aria-hidden="true">↗</span></a><p>Explore the code, open an issue on a project,<br />or bring an experiment of your own.</p></div>}
+          {contactEndpoint ? <ContactForm /> : <div className="contact-note"><a className="button primary" href={githubUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('final_cta_click', { cta: 'github_profile' })}>Find me on GitHub <span aria-hidden="true">↗</span></a><p>All {projects.length} projects are public under ctclostio.</p></div>}
         </section>
       </main>
 

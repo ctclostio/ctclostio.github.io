@@ -35,7 +35,7 @@ export type CaseStudy = {
 export const projects: Project[] = [
   {
     name: 'reaper',
-    description: 'An AI security assistant that pokes at web apps you own, follows the evidence, and writes up what needs fixing.',
+    description: 'An AI agent that tests web apps you own or are authorized to assess, records evidence for each finding, and writes a Markdown report.',
     url: 'https://github.com/ctclostio/reaper',
     language: 'Python',
     topics: ['ai', 'claude', 'mcp', 'owasp', 'pentesting', 'python', 'security'],
@@ -54,7 +54,7 @@ export const projects: Project[] = [
   },
   {
     name: 'MojaveAdventure',
-    description: 'A little wasteland in your terminal. A local AI calls the adventure; Rust keeps the Fallout-inspired world running.',
+    description: 'A Fallout-inspired text RPG for the terminal, written in Rust, with a local LLM as the game master.',
     url: 'https://github.com/ctclostio/MojaveAdventure',
     language: 'Rust',
     topics: ['ai', 'fallout', 'game', 'llm', 'rpg', 'rust', 'terminal'],
@@ -72,7 +72,7 @@ export const projects: Project[] = [
   },
   {
     name: 'SmolDungeon',
-    description: 'A dungeon in your terminal, with tactical encounters, saved adventures, and an optional AI narrator. Bring your own questionable decisions.',
+    description: 'A terminal dungeon crawler in Go with tactical encounters, save files, and an optional LLM narrator.',
     url: 'https://github.com/ctclostio/SmolDungeon',
     language: 'Go',
     topics: ['ai', 'dungeon-crawler', 'game', 'go', 'llm'],
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   },
   {
     name: 'GoStarMap',
-    description: 'Take the scenic route through the solar system. Real orbital mechanics, a procedural galaxy, and a very good excuse to learn shaders in Go.',
+    description: 'A 3D solar system in Go. Planet positions come from JPL orbital elements and a Kepler solver; the galaxy behind them is procedural.',
     url: 'https://github.com/ctclostio/GoStarMap',
     language: 'Go',
     topics: ['3d', 'astronomy', 'go', 'visualization'],
@@ -110,7 +110,7 @@ export const projects: Project[] = [
   },
   {
     name: 'ReaderTTS',
-    description: 'An experiment in giving text a voice: a local VibeVoice pipeline exploring speech synthesis and voice cloning in Python.',
+    description: 'A local text-to-speech pipeline in Python, built on VibeVoice, with voice-cloning experiments.',
     url: 'https://github.com/ctclostio/ReaderTTS',
     language: 'Python',
     topics: ['ai', 'python', 'tts', 'vibevoice', 'voice-cloning'],
@@ -128,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     name: 'SpaceSimulationPython',
-    description: 'A solar system you can wander around, built with Python and Ursina. Because a diagram only gets you so far.',
+    description: 'A 3D solar system you can move around in, built with Python and Ursina.',
     url: 'https://github.com/ctclostio/SpaceSimulationPython',
     language: 'Python',
     topics: ['3d', 'astronomy', 'python', 'simulation', 'ursina'],
@@ -146,7 +146,7 @@ export const projects: Project[] = [
   },
   {
     name: 'pdf-splitter',
-    description: 'For when a PDF is bigger than the upload limit. Split it into manageable pieces and bundle them into ZIP files.',
+    description: 'Splits a PDF that is over an upload limit into smaller files and bundles them into ZIPs.',
     url: 'https://github.com/ctclostio/pdf-splitter',
     language: 'Python',
     topics: ['cli', 'compression', 'pdf', 'python'],
@@ -157,7 +157,7 @@ export const projects: Project[] = [
   },
   {
     name: 'whiteMonster',
-    description: 'A tiny PowerShell mouse jiggler that keeps Windows awake. Small script, appropriately overdramatic name.',
+    description: 'A PowerShell mouse jiggler that keeps Windows awake. The name is bigger than the script.',
     url: 'https://github.com/ctclostio/whiteMonster',
     language: 'PowerShell',
     topics: ['mouse-jiggler', 'powershell', 'utility', 'windows'],
@@ -168,7 +168,7 @@ export const projects: Project[] = [
   },
   {
     name: 'baseball-stats-app',
-    description: 'A place to dig into baseball statistics, track the numbers, and spend a little more time thinking about the game.',
+    description: 'A web app for looking up and tracking baseball statistics.',
     url: 'https://github.com/ctclostio/baseball-stats-app',
     language: 'Web',
     topics: ['baseball', 'stats', 'web'],
@@ -179,7 +179,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Internal-OCR-Tool',
-    description: 'Give a stack of scanned documents the ability to answer a search. Python OCR tooling for turning images into usable text.',
+    description: 'Python OCR tooling that turns scanned documents into searchable text.',
     url: 'https://github.com/ctclostio/Internal-OCR-Tool',
     language: 'Python',
     topics: ['document-processing', 'ocr', 'python'],
@@ -190,7 +190,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PythonPlayground',
-    description: 'A home for small Python experiments. Little ideas, working code, and room to figure things out.',
+    description: 'Small Python experiments, kept in one place.',
     url: 'https://github.com/ctclostio/PythonPlayground',
     language: 'Python',
     topics: ['flask', 'portfolio', 'python'],
@@ -201,7 +201,7 @@ export const projects: Project[] = [
   },
   {
     name: 'GameJAM',
-    description: 'Small games made on a short clock. A collection of weekly experiments in figuring out what makes something fun.',
+    description: 'Small GameMaker games, each made for a weekly jam.',
     url: 'https://github.com/ctclostio/GameJAM',
     language: 'Game Maker Language',
     topics: ['game-jam', 'gamemaker', 'games'],
@@ -228,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
       'Reports include severity summaries, evidence, curl reproduction steps, remediation advice, attack-surface notes, and methodology.',
     ],
     problem:
-      'Security automation is only useful when it respects scope, produces evidence, and separates possible issues from confirmed findings. Reaper explores that workflow for applications the tester owns or is explicitly authorized to assess.',
+      'A scan is only useful if it stays in scope, records evidence, and separates possible issues from confirmed findings. Reaper is built around those three rules, for applications the tester owns or is explicitly authorized to assess.',
     approach: [
       'Use an AI agent for reasoning and test selection while keeping HTTP, crawling, payload, and reporting actions behind a purpose-built MCP server.',
       'Structure the scan around a four-phase methodology so reconnaissance, analysis, exploitation, and reporting are explicit rather than ad hoc.',
@@ -244,7 +244,6 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       'A concrete AI-agent architecture for authorized black-box web application testing.',
       'A clearer separation between agent reasoning, test execution, evidence capture, and final reporting.',
-      'A useful security portfolio piece because it demonstrates AI tooling, MCP integration, web security workflows, and operational guardrails.',
     ],
     nextSteps: [
       'Add a sanitized demo report from a deliberately vulnerable local app.',
@@ -267,7 +266,7 @@ export const caseStudies: CaseStudy[] = [
       'State direction uses immutable events and snapshots so sessions can be reconstructed.',
     ],
     problem:
-      'Most LLM game prototypes lean on a browser shell or fragile one-shot prompts. SmolDungeon explores a more durable shape: a fast terminal-native tactics loop where scenarios, saves, and state transitions are explicit enough to test, continue, and evolve.',
+      'SmolDungeon is a terminal tactics game where scenarios, saves, and state transitions are explicit enough to test, continue, and change. The LLM narrates and plays enemies; it does not own the game state.',
     approach: [
       'Make the CLI the primary product surface so the game can run locally without a browser frontend or Node runtime.',
       'Use shared YAML scenarios to separate encounter design from engine code and make new adventures easy to add.',
@@ -297,7 +296,7 @@ export const caseStudies: CaseStudy[] = [
     projectName: 'GoStarMap',
     kicker: 'Real-time astronomy visualization',
     summary:
-      'From orbital equations to a flyable galaxy: the math, shaders, and performance decisions behind a little universe in Go.',
+      'From orbital equations to a flyable galaxy: the math, shaders, and performance decisions behind a solar system renderer in Go.',
     repoUrl: 'https://github.com/ctclostio/GoStarMap',
     role: 'Solo builder: renderer, orbital package, galaxy generation, controls, HUD targeting, shader lighting, and performance strategy.',
     stack: ['Go', 'raylib-go', 'GLSL shaders', 'Kepler solver', 'JPL Horizons data', 'Procedural generation'],
@@ -307,7 +306,7 @@ export const caseStudies: CaseStudy[] = [
       'Rendering strategy includes LOD bands, distance culling, cached meshes, and reduced shader uniform churn.',
     ],
     problem:
-      'Astronomy demos often choose between visual spectacle and inspectable simulation. GoStarMap aims for both: a fast first-person 3D environment that is fun to fly through while still grounding planet positions in Keplerian mechanics and real orbital elements.',
+      'GoStarMap is a first-person 3D flight through the solar system. Planet positions come from Keplerian mechanics and real orbital elements, not hand-placed animation.',
     approach: [
       'Use Go and raylib for a compact real-time renderer with custom shader hooks for the Sun and planets.',
       'Split orbital math into a pure-Go package so Kepler solving, time scaling, and coordinate conversions can be tested without a graphics context.',
@@ -324,7 +323,6 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       'Real-time 3D exploration with adjustable window size, fullscreen mode, target inspection, constellation lines, and time controls from paused to high-speed orbital motion.',
       'Pure-Go tests for `orbital/...` and `internal/...` keep math and celestial helpers CI-friendly despite native graphics dependencies.',
-      'A strong visual portfolio piece that demonstrates simulation, rendering, input systems, data modeling, and performance trade-offs in Go.',
     ],
     nextSteps: [
       'Capture screenshots or a short fly-through clip for the portfolio once a preferred camera route is chosen.',

@@ -12,7 +12,7 @@ try {
     { path: '/', file: 'index.html' },
     { path: '/blog/', file: 'blog/index.html', title: 'The notebook — Hannadio', description: blogDescription, type: 'website' },
     ...posts.map((post) => ({ path: `/blog/${post.slug}/`, file: `blog/${post.slug}/index.html`, title: `${post.title} — Hannadio`, description: post.description, type: 'article', post })),
-    { path: '/404/', file: '404.html', title: 'A page wandered off — Hannadio', description: 'An unexpected detour. Find your way back to the notebook or the workshop.', noindex: true },
+    { path: '/404/', file: '404.html', title: 'Page not found — Hannadio', description: 'Nothing at this URL. Head back to the notebook or the projects.', noindex: true },
   ];
   for (const page of pages) {
     let html = template.replace('<div id="root"></div>', () => `<div id="root">${render(page.path)}</div>`);

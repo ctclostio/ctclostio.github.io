@@ -13,7 +13,7 @@ test('the homepage links to a searchable project notebook', async ({ page }) => 
   await expect(page.locator('.notebook-entry')).toHaveCount(published.length);
   if (!firstPost) return;
   await page.getByRole('searchbox', { name: 'Search the notebook' }).fill('NO_SUCH_NOTE_48a65');
-  await expect(page.getByRole('heading', { name: 'That page is still blank.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No entries match.' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all entries' }).click();
   await expect(page.locator('.notebook-entry')).toHaveCount(published.length);
   if (firstPost.project) {
@@ -114,7 +114,7 @@ test.describe('static reading', () => {
 
 test('unknown article paths show a useful recovery page', async ({ page }) => {
   await page.goto('/404.html');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This pagewandered off.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothingat this URL.');
   await page.getByRole('link', { name: 'Back to the notebook' }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
 });
