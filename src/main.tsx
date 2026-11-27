@@ -183,6 +183,11 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
                 Field notes
               </a>
             ) : null}
+            {project.homepage ? (
+              <a href={project.homepage} target="_blank" rel="noreferrer">
+                Site <span aria-hidden="true">↗</span>
+              </a>
+            ) : null}
             {project.demoUrl ? (
               <a
                 href={project.demoUrl}
@@ -585,8 +590,8 @@ function App() {
           <div className="hero__copy">
             <div className="eyebrow hero-eyebrow"><span className="little-spark" aria-hidden="true"><ForgeMark /></span> Side projects by an IT systems engineer</div>
             <h1 id="hero-title">I make games,<br /><em>simulations,</em><br />and small tools.</h1>
-            <p>I’m Clayton. Most of what’s here started as a question: how are orbits computed, can a local model run a dungeon, why is this PDF too big to upload.</p>
-            <p className="hero-aside">Mostly Go, Python, and Rust.</p>
+            <p>I’m Clayton. Most of what’s here started as a question: how are orbits computed, can a local model run a dungeon, can a 32-bit game from 2013 be rebuilt as 64-bit.</p>
+            <p className="hero-aside">Mostly Python and Go, plus Rust, PowerShell, and C.</p>
             <div className="hero__actions">
               <a className="button primary" href="#featured" onClick={() => trackEvent('hero_cta_click', { cta: 'featured' })}>See the projects <span aria-hidden="true">↘</span></a>
               <button className="text-button surprise-button" type="button" onClick={chooseProject}><span aria-hidden="true">⚄</span> Random project</button>
@@ -597,7 +602,7 @@ function App() {
 
         <div className="section-shell interest-strip" aria-label="Things I build">
           <span className="eyebrow">WHAT’S HERE</span>
-          {['Terminal games', 'Local AI', 'Astronomy sims', 'Utilities'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
+          {['Terminal games', 'Local AI', 'Astronomy sims', 'Reverse engineering', 'Windows utilities'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
         </div>
 
         <section className="section-shell featured-section" id="featured">
@@ -623,7 +628,8 @@ function App() {
             <span className="eyebrow">02 / About</span>
             <h2>I’m Clayton.</h2>
             <p>I’m an IT systems engineer. I write software to understand how things work and to stop doing tedious jobs by hand: a solar system you can fly through, a terminal dungeon with save files, a script that splits a PDF to fit an upload limit.</p>
-            <p>Some of it is practical. Some of it exists because I wanted to know whether it could be done. The case studies below cover how three of the projects are built, and the blog covers specific fixes.</p>
+            <p>Some of it is practical. Some of it exists because I wanted to know whether it could be done. Lately that means decompiling Total War: Rome II to port it to 64-bit, and an offline AI browser agent that runs from a USB stick.</p>
+            <p>The case studies below cover how three of the projects are built, and the blog covers specific fixes.</p>
             <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">You’ll find me on GitHub as ctclostio <span aria-hidden="true">↗</span></a>
           </div>
         </section>

@@ -34,6 +34,29 @@ export type CaseStudy = {
 
 export const projects: Project[] = [
   {
+    name: 'aeterna-roma',
+    description: 'A decompilation of Total War: Rome II (2013), porting the 32-bit game to native 64-bit.',
+    url: 'https://github.com/ctclostio/aeterna-roma',
+    homepage: 'https://ctclostio.github.io/aeterna-roma/',
+    language: 'C',
+    topics: ['decompilation', 'reverse-engineering', 'porting', 'c'],
+    stars: 2,
+    forks: 0,
+    updatedAt: '2026-11-26T06:21:32Z',
+    category: 'Games',
+  },
+  {
+    name: 'GhostAgentUSB',
+    description: 'An offline AI browser agent that runs from a USB stick on a Windows PC: a local vision model, llama.cpp, and Playwright.',
+    url: 'https://github.com/ctclostio/GhostAgentUSB',
+    language: 'Python',
+    topics: ['browser-agent', 'local-llm', 'llama-cpp', 'playwright', 'windows'],
+    stars: 0,
+    forks: 0,
+    updatedAt: '2026-11-18T23:45:35Z',
+    category: 'AI',
+  },
+  {
     name: 'reaper',
     description: 'An AI agent that tests web apps you own or are authorized to assess, records evidence for each finding, and writes a Markdown report.',
     url: 'https://github.com/ctclostio/reaper',
@@ -41,7 +64,7 @@ export const projects: Project[] = [
     topics: ['ai', 'claude', 'mcp', 'owasp', 'pentesting', 'python', 'security'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:06:19Z',
+    updatedAt: '2026-05-06T03:06:14Z',
     featured: true,
     caseStudySlug: 'reaper',
     status: 'Security automation prototype',
@@ -60,7 +83,7 @@ export const projects: Project[] = [
     topics: ['ai', 'fallout', 'game', 'llm', 'rpg', 'rust', 'terminal'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:08Z',
+    updatedAt: '2026-11-02T00:42:15Z',
     featured: true,
     status: 'Terminal game experiment',
     proofPoints: [
@@ -78,7 +101,7 @@ export const projects: Project[] = [
     topics: ['ai', 'dungeon-crawler', 'game', 'go', 'llm'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:01Z',
+    updatedAt: '2026-05-06T03:04:58Z',
     featured: true,
     caseStudySlug: 'smoldungeon',
     status: 'Case study published',
@@ -97,7 +120,7 @@ export const projects: Project[] = [
     topics: ['3d', 'astronomy', 'go', 'visualization'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:48:53Z',
+    updatedAt: '2026-11-02T00:42:15Z',
     featured: true,
     caseStudySlug: 'gostarmap',
     status: 'Case study published',
@@ -116,7 +139,7 @@ export const projects: Project[] = [
     topics: ['ai', 'python', 'tts', 'vibevoice', 'voice-cloning'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:04Z',
+    updatedAt: '2026-05-06T03:05:00Z',
     featured: true,
     status: 'AI audio experiment',
     proofPoints: [
@@ -134,7 +157,7 @@ export const projects: Project[] = [
     topics: ['3d', 'astronomy', 'python', 'simulation', 'ursina'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:07Z',
+    updatedAt: '2026-05-06T03:05:02Z',
     featured: true,
     status: '3D simulation experiment',
     proofPoints: [
@@ -152,7 +175,7 @@ export const projects: Project[] = [
     topics: ['cli', 'compression', 'pdf', 'python'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:00Z',
+    updatedAt: '2026-09-10T03:06:22Z',
     category: 'Utilities',
   },
   {
@@ -163,7 +186,7 @@ export const projects: Project[] = [
     topics: ['mouse-jiggler', 'powershell', 'utility', 'windows'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:03:36Z',
+    updatedAt: '2026-04-26T15:44:50Z',
     category: 'Utilities',
   },
   {
@@ -174,7 +197,7 @@ export const projects: Project[] = [
     topics: ['baseball', 'stats', 'web'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:05:05Z',
+    updatedAt: '2026-05-06T03:05:01Z',
     category: 'Web',
   },
   {
@@ -185,7 +208,7 @@ export const projects: Project[] = [
     topics: ['document-processing', 'ocr', 'python'],
     stars: 1,
     forks: 0,
-    updatedAt: '2026-05-06T03:03:40Z',
+    updatedAt: '2024-03-26T16:08:05Z',
     category: 'Utilities',
   },
   {
@@ -196,7 +219,7 @@ export const projects: Project[] = [
     topics: ['flask', 'portfolio', 'python'],
     stars: 0,
     forks: 0,
-    updatedAt: '2026-05-06T03:03:32Z',
+    updatedAt: '2024-12-26T21:06:51Z',
     category: 'Learning',
   },
   {
@@ -207,7 +230,7 @@ export const projects: Project[] = [
     topics: ['game-jam', 'gamemaker', 'games'],
     stars: 1,
     forks: 0,
-    updatedAt: '2026-05-06T03:03:41Z',
+    updatedAt: '2024-07-05T19:04:49Z',
     category: 'Games',
   },
 ];

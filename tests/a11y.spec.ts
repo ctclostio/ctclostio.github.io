@@ -29,7 +29,7 @@ test('filters, empty state, and a random discovery remain usable', async ({ page
   const allCount = await cards.count();
   await page.getByRole('button', { name: 'Games', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Games', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await page.getByRole('searchbox').fill('a project that does not exist');
   await expect(cards).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'No projects match.' })).toBeVisible();
