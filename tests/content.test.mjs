@@ -27,11 +27,24 @@ test('Markdown supports rich content and stable, unique heading links without ex
   assert.doesNotMatch(post.html, /<script>|href="javascript:/);
 });
 
+test('a repeated heading does not take the id of a heading that ends in a number', () => {
+  const ids = (body) => parsePost(source('', body), 'an-orbit.md').headings.map((heading) => heading.id);
+  assert.deepEqual(ids('## Attempt\n\n## Attempt\n\n## Attempt 2'), ['note-attempt', 'note-attempt-2', 'note-attempt-2-2']);
+  assert.deepEqual(ids('## Attempt 2\n\n## Attempt\n\n## Attempt'), ['note-attempt-2', 'note-attempt', 'note-attempt-3']);
+});
+
 test('invalid publication metadata fails with the filename', () => {
   assert.throws(() => parsePost(source().replace('draft: false', 'draft: "false"'), 'bad-draft.md'), /bad-draft.md: Set draft/);
   assert.throws(() => parsePost(source().replace('2026-09-09', '2026-02-31'), 'bad-date.md'), /bad-date.md: date/);
   assert.throws(() => parsePost(source('', '# Another page title'), 'bad-heading.md'), /Use ## and ###/);
   assert.throws(() => parsePost(source(), '../escape.md'), /filename/);
+});
+
+test('metadata may end the file without a trailing newline', () => {
+  const stub = source('', '').trimEnd();
+  assert.equal(parsePost(stub.replace('draft: false', 'draft: true'), 'stub.md').draft, true);
+  assert.throws(() => parsePost(stub, 'stub.md'), /stub.md: A published post needs some content/);
+  assert.throws(() => parsePost(source().replace('\n---\n', '\n---oops\n'), 'stub.md'), /stub.md: Start the post/);
 });
 
 test('drafts are excluded before content is bundled and published posts are newest first', async () => {
@@ -58,5 +71,17 @@ test('the authoring command creates a valid draft and never overwrites a post', 
     await assert.rejects(createPost('A better orbit camera', 'GoStarMap', directory), { code: 'EEXIST' });
     assert.equal(await readFile(filename, 'utf8'), text);
     assert.deepEqual(await loadPosts(directory), []);
+  });
+});
+
+test('a new post is dated by the local calendar day', async (context) => {
+  const timezone = process.env.TZ;
+  process.env.TZ = 'America/Denver';
+  context.after(() => { if (timezone === undefined) delete process.env.TZ; else process.env.TZ = timezone; });
+  // 6:30 pm on September 9 in Denver is already September 10 in UTC.
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2026-09-10T00:30:00Z') });
+  await withDirectory(async (directory) => {
+    const filename = await createPost('An evening note', undefined, directory);
+    assert.equal(parsePost(await readFile(filename, 'utf8'), 'an-evening-note.md').date, '2026-09-09');
   });
 });
