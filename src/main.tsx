@@ -434,7 +434,8 @@ function SiteHeader({ blog = false }: { blog?: boolean }) {
 function SiteFooter() {
   return (
     <footer className="site-footer section-shell">
-      <span>© {new Date().getFullYear()} Clayton Clostio <span aria-hidden="true"><ForgeMark /></span> Hannadio</span>
+      {/* Prerendered with the build year, which stops matching the visitor's clock on January 1. */}
+      <span suppressHydrationWarning>© {new Date().getFullYear()} Clayton Clostio <span aria-hidden="true"><ForgeMark /></span> Hannadio</span>
       <span>Made with curiosity. Occasionally, a plan.</span>
       <div className="footer-links"><a href="/feed.xml">RSS feed</a><a href="#main-content">Back to the top ↑</a></div>
     </footer>

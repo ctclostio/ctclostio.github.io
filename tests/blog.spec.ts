@@ -137,3 +137,14 @@ test('pages opened by their index.html file name keep their content', async ({ p
   await expect(page).toHaveURL(/\/blog\/index\.html$/);
   expect(errors).toEqual([]);
 });
+
+test('a build from an earlier year still hydrates', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.clock.setFixedTime(new Date('2099-06-15T12:00:00Z'));
+  await page.goto('/blog/');
+  await waitForReact(page);
+  // A page React had to rebuild would show the visitor's year instead of the built one.
+  await expect(page.locator('.site-footer')).not.toContainText('2099');
+  expect(errors).toEqual([]);
+});
