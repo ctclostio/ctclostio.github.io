@@ -1,9 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { loadPosts } from '../scripts/blog.mjs';
 
 const published = await loadPosts();
 const firstPost = published[0];
+
+// Filtering only works once React has taken over the prerendered notebook page.
+async function waitForReact(page: Page) {
+  const search = page.getByRole('searchbox', { name: 'Search the notebook' });
+  await expect(async () => {
+    await search.fill('');
+    await search.fill('NO_SUCH_NOTE_48a65');
+    await expect(page.locator('.empty-state')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+}
 
 test('the homepage links to a searchable project notebook', async ({ page }) => {
   await page.goto('/');
@@ -117,4 +127,13 @@ test('unknown article paths show a useful recovery page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This pagewandered off.');
   await page.getByRole('link', { name: 'Back to the notebook' }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
+});
+
+test('pages opened by their index.html file name keep their content', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/blog/index.html');
+  await waitForReact(page);
+  await expect(page).toHaveURL(/\/blog\/index\.html$/);
+  expect(errors).toEqual([]);
 });

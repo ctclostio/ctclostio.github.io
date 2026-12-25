@@ -700,13 +700,14 @@ function App() {
 }
 
 export function Page({ pathname }: { pathname: string }) {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  // GitHub Pages also serves each page at .../index.html and .../index without redirecting.
+  const path = pathname.replace(/\/+(?:index(?:\.html)?)?$/, '') || '/';
   if (path === '/blog') return <BlogIndex />;
   if (path.startsWith('/blog/')) {
     const post = posts.find((entry) => postUrl(entry.slug).replace(/\/$/, '') === path);
     return post ? <BlogArticle post={post} /> : <MissingPage />;
   }
-  if (path === '/' || path === '/index.html') return <App />;
+  if (path === '/') return <App />;
   return <MissingPage />;
 }
 
