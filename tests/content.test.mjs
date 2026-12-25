@@ -27,6 +27,12 @@ test('Markdown supports rich content and stable, unique heading links without ex
   assert.doesNotMatch(post.html, /<script>|href="javascript:/);
 });
 
+test('a repeated heading does not take the id of a heading that ends in a number', () => {
+  const ids = (body) => parsePost(source('', body), 'an-orbit.md').headings.map((heading) => heading.id);
+  assert.deepEqual(ids('## Attempt\n\n## Attempt\n\n## Attempt 2'), ['note-attempt', 'note-attempt-2', 'note-attempt-2-2']);
+  assert.deepEqual(ids('## Attempt 2\n\n## Attempt\n\n## Attempt'), ['note-attempt-2', 'note-attempt', 'note-attempt-3']);
+});
+
 test('invalid publication metadata fails with the filename', () => {
   assert.throws(() => parsePost(source().replace('draft: false', 'draft: "false"'), 'bad-draft.md'), /bad-draft.md: Set draft/);
   assert.throws(() => parsePost(source().replace('2026-09-09', '2026-02-31'), 'bad-date.md'), /bad-date.md: date/);

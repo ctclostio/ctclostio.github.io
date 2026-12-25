@@ -36,7 +36,7 @@ export function parsePost(source, filename) {
     markdown.renderer.rules[rule] = (...args) => render(...args).replace('<pre>', '<pre tabindex="0" role="region" aria-label="Code example">');
   }
   const headings = [];
-  const usedIds = new Map();
+  const usedIds = new Set();
   const tokens = markdown.parse(body, {});
   tokens.forEach((token, index) => {
     if (token.type !== 'heading_open') return;
@@ -44,9 +44,9 @@ export function parsePost(source, filename) {
     const inline = tokens[index + 1];
     const text = inline.children?.map((child) => child.type === 'text' || child.type === 'code_inline' ? child.content : '').join('') || inline.content;
     const base = `note-${text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'}`;
-    const count = (usedIds.get(base) || 0) + 1;
-    usedIds.set(base, count);
-    const id = count === 1 ? base : `${base}-${count}`;
+    let id = base;
+    for (let count = 2; usedIds.has(id); count += 1) id = `${base}-${count}`;
+    usedIds.add(id);
     token.attrSet('id', id);
     if (token.tag === 'h2') headings.push({ id, text });
   });
