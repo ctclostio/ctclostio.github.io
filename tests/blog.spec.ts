@@ -69,7 +69,10 @@ test('RSS and sitemap contain published URLs and omit the draft template', async
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('https://ctclostio.github.io/blog/');
   expect(rssText + sitemap).not.toContain('post-template');
-  for (const post of published) expect(rssText + sitemap).toContain(`/blog/${post.slug}/`);
+  for (const post of published) {
+    expect(rssText).toContain(`/blog/${post.slug}/`);
+    expect(sitemap).toContain(`<loc>https://ctclostio.github.io/blog/${post.slug}/</loc>`);
+  }
 });
 
 test('draft content is absent from production HTML and JavaScript', async ({ request }) => {
