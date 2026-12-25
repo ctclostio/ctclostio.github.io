@@ -77,3 +77,10 @@ for (const width of [320, 390, 768]) {
     }
   });
 }
+
+test('labelled lists of words expose their names', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('group', { name: 'Things I build' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'GoStarMap topics' }).first()).toBeVisible();
+  await expect(page.locator('div[aria-label]:not([role])')).toHaveCount(0);
+});

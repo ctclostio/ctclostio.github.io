@@ -170,7 +170,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
         </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
-        <div className="topic-row" aria-label={`${project.name} topics`}>
+        <div className="topic-row" role="group" aria-label={`${project.name} topics`}>
           {project.topics.slice(0, compact ? 3 : 5).map((topic) => (
             <span key={topic}>{topic}</span>
           ))}
@@ -470,7 +470,7 @@ function BlogEntry({ post }: { post: BlogPost }) {
         {post.project ? <span className="eyebrow">{post.project}</span> : null}
         <h3><a href={postUrl(post.slug)}>{post.title}</a></h3>
         <p>{post.description}</p>
-        <div className="topic-row" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <div className="topic-row" role="group" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
       </div>
       <a className="entry-arrow" href={postUrl(post.slug)} aria-label={`Read ${post.title}`}><span aria-hidden="true">↗</span></a>
     </article>
@@ -529,7 +529,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
             <h1>{post.title}</h1>
             <p className="article-description">{post.description}</p>
             <div className="article-meta"><span>Clayton Clostio</span><span aria-hidden="true"><ForgeMark /></span><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.minutes} min read</span></div>
-            <div className="topic-row" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="topic-row" role="group" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </header>
           <div className="article-layout">
             <div className="article-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
@@ -605,7 +605,7 @@ function App() {
           <OrbitNotebook />
         </section>
 
-        <div className="section-shell interest-strip" aria-label="Things I build">
+        <div className="section-shell interest-strip" role="group" aria-label="Things I build">
           <span className="eyebrow">CURRENT ORBITS</span>
           {['Little worlds', 'Local AI', 'Cosmic detours', 'Useful contraptions'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
         </div>
