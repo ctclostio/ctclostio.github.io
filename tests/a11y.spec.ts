@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { projects } from '../src/data/projects.ts';
 
 test('home page and expanded notes have no serious accessibility violations', async ({ page }) => {
   await page.goto('/');
@@ -29,7 +30,7 @@ test('filters, empty state, and a random discovery remain usable', async ({ page
   const allCount = await cards.count();
   await page.getByRole('button', { name: 'Games', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Games', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(projects.filter((project) => project.category === 'Games').length);
   await page.getByRole('searchbox').fill('a project that does not exist');
   await expect(cards).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'No discoveries in this drawer.' })).toBeVisible();
