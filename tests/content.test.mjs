@@ -60,3 +60,15 @@ test('the authoring command creates a valid draft and never overwrites a post', 
     assert.deepEqual(await loadPosts(directory), []);
   });
 });
+
+test('a new post is dated by the local calendar day', async (context) => {
+  const timezone = process.env.TZ;
+  process.env.TZ = 'America/Denver';
+  context.after(() => { if (timezone === undefined) delete process.env.TZ; else process.env.TZ = timezone; });
+  // 6:30 pm on September 9 in Denver is already September 10 in UTC.
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2026-09-10T00:30:00Z') });
+  await withDirectory(async (directory) => {
+    const filename = await createPost('An evening note', undefined, directory);
+    assert.equal(parsePost(await readFile(filename, 'utf8'), 'an-evening-note.md').date, '2026-09-09');
+  });
+});
