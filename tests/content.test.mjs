@@ -40,6 +40,13 @@ test('invalid publication metadata fails with the filename', () => {
   assert.throws(() => parsePost(source(), '../escape.md'), /filename/);
 });
 
+test('metadata may end the file without a trailing newline', () => {
+  const stub = source('', '').trimEnd();
+  assert.equal(parsePost(stub.replace('draft: false', 'draft: true'), 'stub.md').draft, true);
+  assert.throws(() => parsePost(stub, 'stub.md'), /stub.md: A published post needs some content/);
+  assert.throws(() => parsePost(source().replace('\n---\n', '\n---oops\n'), 'stub.md'), /stub.md: Start the post/);
+});
+
 test('drafts are excluded before content is bundled and published posts are newest first', async () => {
   await withDirectory(async (directory) => {
     await writeFile(join(directory, 'draft.md'), source().replace('draft: false', 'draft: true').replace('A useful discovery.', 'DRAFT_ONLY_CANARY'));

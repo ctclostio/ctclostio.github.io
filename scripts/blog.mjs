@@ -15,7 +15,7 @@ export function parsePost(source, filename) {
   const fail = (message) => { throw new Error(`${filename}: ${message}`); };
   const slug = filename.replace(/\.md$/, '');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail('Use lowercase words separated by hyphens for the filename.');
-  const match = source.replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  const match = source.replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
   if (!match) fail('Start the post with YAML metadata between --- lines.');
   const document = parseDocument(match[1]);
   if (document.errors.length) fail(document.errors.map((error) => error.message).join('; '));
@@ -28,7 +28,7 @@ export function parsePost(source, filename) {
   if (typeof data.draft !== 'boolean') fail('Set draft to true or false explicitly.');
   if (data.project !== undefined && (typeof data.project !== 'string' || !data.project.trim())) fail('project must be a nonempty string.');
   if (data.tags !== undefined && (!Array.isArray(data.tags) || data.tags.some((tag) => typeof tag !== 'string' || !tag.trim()))) fail('tags must be a list of nonempty strings.');
-  const body = match[2].trim();
+  const body = (match[2] ?? '').trim();
   if (!body && !data.draft) fail('A published post needs some content.');
   const markdown = new MarkdownIt({ html: false, linkify: true, typographer: true });
   for (const rule of ['fence', 'code_block']) {
