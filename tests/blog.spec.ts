@@ -93,6 +93,16 @@ for (const width of [390, 1280]) {
   });
 }
 
+test('a long name in a post title does not widen a phone screen', async ({ page }) => {
+  test.skip(!firstPost, 'No published posts yet.');
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, selector] of [['/blog/', '.entry-copy h3 a'], [`/blog/${firstPost.slug}/`, '.article-heading h1']]) {
+    await page.goto(path);
+    await page.locator(selector).first().evaluate((element) => { element.textContent = 'SpaceSimulationPython'.repeat(2); });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
+});
+
 test('long code examples can be scrolled with the keyboard', async ({ page }) => {
   const post = published.find((entry: { html: string }) => entry.html.includes('<pre'));
   test.skip(!post, 'No published code examples yet.');
