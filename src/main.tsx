@@ -57,7 +57,7 @@ function AnalyticsLoader() {
 }
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' }).format(new Date(value));
+  return new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
 }
 
 function languageClass(language?: string) {
@@ -170,7 +170,7 @@ function ProjectCard({ project, compact = false }: { project: Project; compact?:
         </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
-        <div className="topic-row" aria-label={`${project.name} topics`}>
+        <div className="topic-row" role="group" aria-label={`${project.name} topics`}>
           {project.topics.slice(0, compact ? 3 : 5).map((topic) => (
             <span key={topic}>{topic}</span>
           ))}
@@ -434,7 +434,8 @@ function SiteHeader({ blog = false }: { blog?: boolean }) {
 function SiteFooter() {
   return (
     <footer className="site-footer section-shell">
-      <span>© {new Date().getFullYear()} Clayton Clostio <span aria-hidden="true"><ForgeMark /></span> Hannadio</span>
+      {/* Prerendered with the build year, which stops matching the visitor's clock on January 1. */}
+      <span suppressHydrationWarning>© {new Date().getFullYear()} Clayton Clostio <span aria-hidden="true"><ForgeMark /></span> Hannadio</span>
       <span>Made with curiosity. Occasionally, a plan.</span>
       <div className="footer-links"><a href="/feed.xml">RSS feed</a><a href="#main-content">Back to the top ↑</a></div>
     </footer>
@@ -469,7 +470,7 @@ function BlogEntry({ post }: { post: BlogPost }) {
         {post.project ? <span className="eyebrow">{post.project}</span> : null}
         <h3><a href={postUrl(post.slug)}>{post.title}</a></h3>
         <p>{post.description}</p>
-        <div className="topic-row" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <div className="topic-row" role="group" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
       </div>
       <a className="entry-arrow" href={postUrl(post.slug)} aria-label={`Read ${post.title}`}><span aria-hidden="true">↗</span></a>
     </article>
@@ -528,7 +529,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
             <h1>{post.title}</h1>
             <p className="article-description">{post.description}</p>
             <div className="article-meta"><span>Clayton Clostio</span><span aria-hidden="true"><ForgeMark /></span><time dateTime={post.date}>{formatPostDate(post.date)}</time><span>{post.minutes} min read</span></div>
-            <div className="topic-row" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="topic-row" role="group" aria-label="Post topics">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </header>
           <div className="article-layout">
             <div className="article-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
@@ -604,7 +605,7 @@ function App() {
           <OrbitNotebook />
         </section>
 
-        <div className="section-shell interest-strip" aria-label="Things I build">
+        <div className="section-shell interest-strip" role="group" aria-label="Things I build">
           <span className="eyebrow">CURRENT ORBITS</span>
           {['Little worlds', 'Local AI', 'Cosmic detours', 'Useful contraptions'].map((item) => <span key={item}><i aria-hidden="true">✦</i>{item}</span>)}
         </div>
@@ -700,13 +701,14 @@ function App() {
 }
 
 export function Page({ pathname }: { pathname: string }) {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  // GitHub Pages also serves each page at .../index.html and .../index without redirecting.
+  const path = pathname.replace(/\/+(?:index(?:\.html)?)?$/, '') || '/';
   if (path === '/blog') return <BlogIndex />;
   if (path.startsWith('/blog/')) {
     const post = posts.find((entry) => postUrl(entry.slug).replace(/\/$/, '') === path);
     return post ? <BlogArticle post={post} /> : <MissingPage />;
   }
-  if (path === '/' || path === '/index.html') return <App />;
+  if (path === '/') return <App />;
   return <MissingPage />;
 }
 

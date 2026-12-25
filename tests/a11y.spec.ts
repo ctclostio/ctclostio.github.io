@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { projects } from '../src/data/projects.ts';
 
 test('home page and expanded notes have no serious accessibility violations', async ({ page }) => {
   await page.goto('/');
@@ -19,7 +20,10 @@ test('keyboard navigation reaches the work and working contact route', async ({ 
   await expect(page.getByRole('link', { name: 'Come have a look' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#featured$/);
-  await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/ctclostio');
+  // A build with VITE_CONTACT_ENDPOINT shows the form in place of the GitHub link.
+  const form = page.locator('#contact form');
+  if (await form.count()) await expect(form).toHaveAttribute('action', /^https:\/\//);
+  else await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/ctclostio');
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });
 
@@ -29,7 +33,7 @@ test('filters, empty state, and a random discovery remain usable', async ({ page
   const allCount = await cards.count();
   await page.getByRole('button', { name: 'Games', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Games', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(projects.filter((project) => project.category === 'Games').length);
   await page.getByRole('searchbox').fill('a project that does not exist');
   await expect(cards).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'No discoveries in this drawer.' })).toBeVisible();
@@ -77,3 +81,19 @@ for (const width of [320, 390, 768]) {
     }
   });
 }
+
+test('labelled lists of words expose their names', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('group', { name: 'Things I build' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'GoStarMap topics' }).first()).toBeVisible();
+  await expect(page.locator('div[aria-label]:not([role])')).toHaveCount(0);
+});
+
+test('navigation labels stay on one line when the header runs out of room', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 844 });
+  await page.goto('/');
+  const heights = await page.locator('.site-header nav a:not(.nav-cta)').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(1);
+  // A label on two lines is about twice as tall as one on a single line.
+  expect(Math.max(...heights)).toBeLessThan(Math.min(...heights) * 1.5);
+});

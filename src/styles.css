@@ -32,7 +32,7 @@ svg { display: block; max-width: 100%; }
 .section-shell { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 100; left: 1rem; top: 1rem; padding: 1rem; background: var(--ink); color: white; transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
-.site-header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; min-height: 110px; border-bottom: 1px solid var(--line); }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; min-height: 110px; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; font-family: 'Fraunces', Georgia, serif; font-size: 29px; letter-spacing: -1px; }
 .brand:hover { text-decoration: none; }
 .brand-mark { display: flex; font-size: 45px; color: var(--accent); line-height: 1; }
@@ -229,7 +229,7 @@ h1 em::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 97
 }
 @media (max-width: 540px) {
   .section-shell { width: calc(100% - 40px); }
-  .site-header { flex-wrap: wrap; padding-block: 20px 16px; gap: 20px; }
+  .site-header { padding-block: 20px 16px; gap: 20px; }
   .brand { font-size: 27px; }
   .brand-caption { font-size: 10px; }
   .brand-mark { font-size: 43px; }
@@ -308,7 +308,7 @@ h1 em::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 97
 .entry-date > span { font-size: 10px; }
 .entry-copy { max-width: 740px; }
 .entry-copy .eyebrow { color: var(--accent); font-size: 10px; }
-.entry-copy h3 { margin: 8px 0 12px; font: 500 30px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.7px; }
+.entry-copy h3 { margin: 8px 0 12px; font: 500 30px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.7px; overflow-wrap: anywhere; }
 .entry-copy h3 a:hover { color: var(--accent); }
 .entry-copy p { color: #535e5f; font-size: 14px; line-height: 1.8; margin: 0 0 17px; }
 .entry-arrow { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; font-size: 20px; margin-top: 20px; }
@@ -319,12 +319,12 @@ h1 em::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 97
 .article-page { padding-block: 40px 55px; }
 .article-back { display: inline-block; font-size: 12px; margin-bottom: 44px; }
 .article-heading { max-width: 850px; }
-.article-heading h1 { font-size: clamp(40px, 4.7vw, 67px); line-height: 1.12; letter-spacing: -2px; margin: 19px 0 24px; }
+.article-heading h1 { font-size: clamp(40px, 4.7vw, 67px); line-height: 1.12; letter-spacing: -2px; margin: 19px 0 24px; overflow-wrap: anywhere; }
 .article-description { max-width: 700px; font-size: 17px; line-height: 1.8; color: #535e5f; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 12px 19px; align-items: center; font-size: 11px; color: var(--muted); margin: 24px 0 17px; }
 .article-meta > span[aria-hidden] { color: var(--accent); font-size: 18px; }
 .article-layout { display: grid; grid-template-columns: minmax(0, 760px) minmax(180px, 1fr); gap: 80px; border-top: 1px solid var(--line); margin-top: 34px; padding-top: 40px; }
-.article-prose { min-width: 0; color: #3f504f; font-size: 17px; line-height: 1.9; overflow-wrap: break-word; }
+.article-prose { min-width: 0; color: #3f504f; font-size: 17px; line-height: 1.9; overflow-wrap: break-word; font-synthesis: style; }
 .article-prose > :first-child { margin-top: 0; }
 .article-prose h2 { color: var(--ink); font: 500 34px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.6px; margin-top: 45px; margin-bottom: 20px; scroll-margin-top: 25px; }
 .article-prose h3 { color: var(--ink); font-size: 22px; margin-top: 32px; line-height: 1.4; }
