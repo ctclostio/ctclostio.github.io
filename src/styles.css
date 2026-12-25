@@ -32,7 +32,7 @@ svg { display: block; max-width: 100%; }
 .section-shell { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 100; left: 1rem; top: 1rem; padding: 1rem; background: var(--ink); color: white; transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
-.site-header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; min-height: 110px; border-bottom: 1px solid var(--line); }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; min-height: 110px; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; font-family: 'Fraunces', Georgia, serif; font-size: 29px; letter-spacing: -1px; }
 .brand:hover { text-decoration: none; }
 .brand-mark { display: flex; font-size: 45px; color: var(--accent); line-height: 1; }
@@ -229,7 +229,7 @@ h1 em::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 97
 }
 @media (max-width: 540px) {
   .section-shell { width: calc(100% - 40px); }
-  .site-header { flex-wrap: wrap; padding-block: 20px 16px; gap: 20px; }
+  .site-header { padding-block: 20px 16px; gap: 20px; }
   .brand { font-size: 27px; }
   .brand-caption { font-size: 10px; }
   .brand-mark { font-size: 43px; }

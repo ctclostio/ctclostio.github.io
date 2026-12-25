@@ -84,3 +84,12 @@ test('labelled lists of words expose their names', async ({ page }) => {
   await expect(page.getByRole('group', { name: 'GoStarMap topics' }).first()).toBeVisible();
   await expect(page.locator('div[aria-label]:not([role])')).toHaveCount(0);
 });
+
+test('navigation labels stay on one line when the header runs out of room', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 844 });
+  await page.goto('/');
+  const heights = await page.locator('.site-header nav a:not(.nav-cta)').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(1);
+  // A label on two lines is about twice as tall as one on a single line.
+  expect(Math.max(...heights)).toBeLessThan(Math.min(...heights) * 1.5);
+});
