@@ -39,7 +39,9 @@ test('articles support direct navigation, metadata, table of contents, and reloa
   expect(response.status()).toBe(200);
   const html = await response.text();
   expect(html).toContain('"@type":"BlogPosting"');
-  expect(html).toContain(`https://ctclostio.github.io${path}`);
+  expect(html).toContain(`<link rel="canonical" href="https://ctclostio.github.io${path}"`);
+  expect(html).toContain(`<meta property="og:url" content="https://ctclostio.github.io${path}"`);
+  expect(html).toContain('<meta property="og:type" content="article"');
   expect(html).toContain('article-prose');
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
