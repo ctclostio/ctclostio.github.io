@@ -119,6 +119,7 @@ test('long code examples can be scrolled with the keyboard', async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(`/blog/${post.slug}/`);
   const examples = page.getByRole('region', { name: 'Code example' });
+  await expect(examples).toHaveCount(post.html.split('<pre').length - 1);
   for (const example of await examples.all()) {
     if (await example.evaluate((element) => element.scrollWidth > element.clientWidth)) {
       await example.focus();
