@@ -324,7 +324,7 @@ h1 em::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 97
 .article-meta { display: flex; flex-wrap: wrap; gap: 12px 19px; align-items: center; font-size: 11px; color: var(--muted); margin: 24px 0 17px; }
 .article-meta > span[aria-hidden] { color: var(--accent); font-size: 18px; }
 .article-layout { display: grid; grid-template-columns: minmax(0, 760px) minmax(180px, 1fr); gap: 80px; border-top: 1px solid var(--line); margin-top: 34px; padding-top: 40px; }
-.article-prose { min-width: 0; color: #3f504f; font-size: 17px; line-height: 1.9; overflow-wrap: break-word; }
+.article-prose { min-width: 0; color: #3f504f; font-size: 17px; line-height: 1.9; overflow-wrap: break-word; font-synthesis: style; }
 .article-prose > :first-child { margin-top: 0; }
 .article-prose h2 { color: var(--ink); font: 500 34px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.6px; margin-top: 45px; margin-bottom: 20px; scroll-margin-top: 25px; }
 .article-prose h3 { color: var(--ink); font-size: 22px; margin-top: 32px; line-height: 1.4; }

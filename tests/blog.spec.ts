@@ -103,6 +103,13 @@ test('a long name in a post title does not widen a phone screen', async ({ page 
   }
 });
 
+test('emphasis in an article can be drawn slanted', async ({ page }) => {
+  test.skip(!firstPost, 'No published posts yet.');
+  await page.goto(`/blog/${firstPost.slug}/`);
+  // The site fonts have no italic files, so the browser has to slant them.
+  await expect(page.locator('.article-prose')).toHaveCSS('font-synthesis-style', 'auto');
+});
+
 test('long code examples can be scrolled with the keyboard', async ({ page }) => {
   const post = published.find((entry: { html: string }) => entry.html.includes('<pre'));
   test.skip(!post, 'No published code examples yet.');
