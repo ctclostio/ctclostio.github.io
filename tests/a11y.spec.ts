@@ -20,7 +20,10 @@ test('keyboard navigation reaches the work and working contact route', async ({ 
   await expect(page.getByRole('link', { name: 'Come have a look' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#featured$/);
-  await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/ctclostio');
+  // A build with VITE_CONTACT_ENDPOINT shows the form in place of the GitHub link.
+  const form = page.locator('#contact form');
+  if (await form.count()) await expect(form).toHaveAttribute('action', /^https:\/\//);
+  else await expect(page.locator('#contact').getByRole('link', { name: 'Find me on GitHub' })).toHaveAttribute('href', 'https://github.com/ctclostio');
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });
 
