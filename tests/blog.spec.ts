@@ -139,7 +139,10 @@ test.describe('static reading', () => {
   });
 });
 
-test('unknown article paths show a useful recovery page', async ({ page }) => {
+test('unknown article paths show a useful recovery page', async ({ page, request }) => {
+  const html = await (await request.get('/404.html')).text();
+  expect(html).toContain('content="noindex, follow"');
+  expect(html).not.toMatch(/rel="canonical"|property="og:url"/);
   await page.goto('/404.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This pagewandered off.');
   await page.getByRole('link', { name: 'Back to the notebook' }).click();
