@@ -79,6 +79,8 @@ test('draft content is absent from production HTML and JavaScript', async ({ req
   const home = await (await request.get('/')).text();
   const scripts = [...home.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => match[1]);
   const bodies = await Promise.all(scripts.map(async (path) => (await request.get(path)).text()));
+  // Finding the published posts shows that this is the script that would carry a leaked draft.
+  for (const post of published) expect(bodies.join('\n')).toContain(post.slug);
   expect(home + bodies.join('\n')).not.toContain('Your next project update');
   expect(home + bodies.join('\n')).not.toContain('post-template');
 });
