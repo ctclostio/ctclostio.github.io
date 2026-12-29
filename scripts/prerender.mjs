@@ -32,7 +32,7 @@ try {
       } : { '@context': 'https://schema.org', '@type': 'Blog', name: 'Hannadio — The notebook', url: `${siteUrl}/blog/`, description: blogDescription };
       html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => page.noindex ? '' : `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`);
     }
-    if (page.noindex) html = html.replace('content="index, follow"', 'content="noindex, follow"').replace(/<link rel="canonical"[^>]*>/, '');
+    if (page.noindex) html = html.replace('content="index, follow"', 'content="noindex, follow"').replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>/g, '');
     const destination = resolve('dist', page.file);
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, html);

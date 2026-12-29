@@ -1,9 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { loadPosts } from '../scripts/blog.mjs';
 
 const published = await loadPosts();
 const firstPost = published[0];
+
+// Filtering only works once React has taken over the prerendered notebook page.
+async function waitForReact(page: Page) {
+  const search = page.getByRole('searchbox', { name: 'Search the notebook' });
+  await expect(async () => {
+    await search.fill('');
+    await search.fill('NO_SUCH_NOTE_48a65');
+    await expect(page.locator('.empty-state')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+}
 
 test('the homepage links to a searchable project notebook', async ({ page }) => {
   await page.goto('/');
@@ -29,7 +39,9 @@ test('articles support direct navigation, metadata, table of contents, and reloa
   expect(response.status()).toBe(200);
   const html = await response.text();
   expect(html).toContain('"@type":"BlogPosting"');
-  expect(html).toContain(`https://ctclostio.github.io${path}`);
+  expect(html).toContain(`<link rel="canonical" href="https://ctclostio.github.io${path}"`);
+  expect(html).toContain(`<meta property="og:url" content="https://ctclostio.github.io${path}"`);
+  expect(html).toContain('<meta property="og:type" content="article"');
   expect(html).toContain('article-prose');
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -59,13 +71,18 @@ test('RSS and sitemap contain published URLs and omit the draft template', async
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('https://ctclostio.github.io/blog/');
   expect(rssText + sitemap).not.toContain('post-template');
-  for (const post of published) expect(rssText + sitemap).toContain(`/blog/${post.slug}/`);
+  for (const post of published) {
+    expect(rssText).toContain(`/blog/${post.slug}/`);
+    expect(sitemap).toContain(`<loc>https://ctclostio.github.io/blog/${post.slug}/</loc>`);
+  }
 });
 
 test('draft content is absent from production HTML and JavaScript', async ({ request }) => {
   const home = await (await request.get('/')).text();
   const scripts = [...home.matchAll(/<script[^>]+src="([^"]+)"/g)].map((match) => match[1]);
   const bodies = await Promise.all(scripts.map(async (path) => (await request.get(path)).text()));
+  // Finding the published posts shows that this is the script that would carry a leaked draft.
+  for (const post of published) expect(bodies.join('\n')).toContain(post.slug);
   expect(home + bodies.join('\n')).not.toContain('Your next project update');
   expect(home + bodies.join('\n')).not.toContain('post-template');
 });
@@ -83,12 +100,30 @@ for (const width of [390, 1280]) {
   });
 }
 
+test('a long name in a post title does not widen a phone screen', async ({ page }) => {
+  test.skip(!firstPost, 'No published posts yet.');
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, selector] of [['/blog/', '.entry-copy h3 a'], [`/blog/${firstPost.slug}/`, '.article-heading h1']]) {
+    await page.goto(path);
+    await page.locator(selector).first().evaluate((element) => { element.textContent = 'SpaceSimulationPython'.repeat(2); });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
+});
+
+test('emphasis in an article can be drawn slanted', async ({ page }) => {
+  test.skip(!firstPost, 'No published posts yet.');
+  await page.goto(`/blog/${firstPost.slug}/`);
+  // The site fonts have no italic files, so the browser has to slant them.
+  await expect(page.locator('.article-prose')).toHaveCSS('font-synthesis-style', 'auto');
+});
+
 test('long code examples can be scrolled with the keyboard', async ({ page }) => {
   const post = published.find((entry: { html: string }) => entry.html.includes('<pre'));
   test.skip(!post, 'No published code examples yet.');
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(`/blog/${post.slug}/`);
   const examples = page.getByRole('region', { name: 'Code example' });
+  await expect(examples).toHaveCount(post.html.split('<pre').length - 1);
   for (const example of await examples.all()) {
     if (await example.evaluate((element) => element.scrollWidth > element.clientWidth)) {
       await example.focus();
@@ -112,9 +147,32 @@ test.describe('static reading', () => {
   });
 });
 
-test('unknown article paths show a useful recovery page', async ({ page }) => {
+test('unknown article paths show a useful recovery page', async ({ page, request }) => {
+  const html = await (await request.get('/404.html')).text();
+  expect(html).toContain('content="noindex, follow"');
+  expect(html).not.toMatch(/rel="canonical"|property="og:url"/);
   await page.goto('/404.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This pagewandered off.');
   await page.getByRole('link', { name: 'Back to the notebook' }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
+});
+
+test('pages opened by their index.html file name keep their content', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/blog/index.html');
+  await waitForReact(page);
+  await expect(page).toHaveURL(/\/blog\/index\.html$/);
+  expect(errors).toEqual([]);
+});
+
+test('a build from an earlier year still hydrates', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.clock.setFixedTime(new Date('2099-06-15T12:00:00Z'));
+  await page.goto('/blog/');
+  await waitForReact(page);
+  // A page React had to rebuild would show the visitor's year instead of the built one.
+  await expect(page.locator('.site-footer')).not.toContainText('2099');
+  expect(errors).toEqual([]);
 });
