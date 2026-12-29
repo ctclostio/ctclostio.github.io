@@ -24,10 +24,9 @@
 
 These items cannot be completed entirely from the current repo contents.
 
-- Replace `public/profile/clayton-clostio.jpg` with a real portrait if the site should show a personal photo.
-- Set `VITE_CONTACT_ENDPOINT` to a real form endpoint if contact should submit without opening an email draft.
+- Replace `public/profile/clayton-clostio.jpg` with a real portrait and add it to a page if the site should show a personal photo. The current design does not display that file.
+- Set `VITE_CONTACT_ENDPOINT` to a real form endpoint if the contact section should show a form. Without one it links to GitHub; the mailto fallback listed above has since been removed.
 - Set `VITE_PLAUSIBLE_DOMAIN` after creating or connecting a Plausible site.
-- Convert `public/og/cover.svg` to PNG if the final social-sharing target requires PNG/JPEG previews.
 - Add real screenshots, clips, or sanitized demo reports for `SmolDungeon`, `GoStarMap`, and `reaper`.
 - Add a custom domain/proxy if custom security response headers are required.
 

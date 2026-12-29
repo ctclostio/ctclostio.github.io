@@ -14,9 +14,12 @@ Before doing anything else:
 
 - React + TypeScript + Vite
 - GitHub Pages deployment via `.github/workflows/pages.yml`
-- Single-page app; all JSX lives in `src/main.tsx`
+- All JSX lives in `src/main.tsx`; `Page` picks what to render from the URL path
+- `scripts/prerender.mjs` writes one HTML file per page after the Vite build. Published
+  posts are included automatically; any other new page needs an entry there too, or its
+  URL returns the 404 page on GitHub Pages
 - Single stylesheet at `src/styles.css`
-- Data in `src/data/projects.ts`
+- Project data in `src/data/projects.ts`; blog posts in `content/blog/`
 
 ## Conventions
 

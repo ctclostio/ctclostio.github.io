@@ -8,9 +8,12 @@ export async function createPost(title, project, directory = fileURLToPath(new U
   const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (!slug) throw new Error('Use a title containing at least one letter or number for the filename.');
   const filename = resolve(directory, `${slug}.md`);
+  // Use the author's calendar day; the UTC date is already tomorrow on an American evening.
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
   const content = `---
 title: ${JSON.stringify(title.trim())}
-date: "${new Date().toISOString().slice(0, 10)}"
+date: "${today}"
 description: "A sentence about what changed or what you learned."
 ${project ? `project: ${JSON.stringify(project)}\n` : ''}tags: [development]
 draft: true

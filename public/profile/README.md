@@ -6,7 +6,7 @@ A placeholder image is committed at:
 public/profile/clayton-clostio.jpg
 ```
 
-When Clayton has a portrait ready, replace that file with the real photo, commit it, and redeploy. The portfolio profile card reads this path directly.
+The current site design has no profile card, so no page shows this image. When Clayton has a portrait ready, replace the file and add an image to the page in `src/main.tsx` that points at `/profile/clayton-clostio.jpg`. Everything in `public/` is copied to the live site, so a photo committed here can be opened by its address even before a page uses it.
 
 Recommended image:
 - Square crop

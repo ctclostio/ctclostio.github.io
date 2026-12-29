@@ -67,6 +67,11 @@ Copy `.env.example` to `.env.local` and set values as needed:
 - `VITE_PLAUSIBLE_DOMAIN` enables Plausible analytics.
 - `VITE_PLAUSIBLE_SRC` overrides the Plausible script source.
 
+`.env.local` is ignored by git, so it only affects builds on your own machine.
+GitHub Actions builds the live site without it: a value reaches the site only if
+the Build step in `.github/workflows/pages.yml` passes it under `env:`. These
+values are compiled into the public JavaScript, so never put a secret in them.
+
 Without a contact endpoint, the contact section links to GitHub. It does not
 send mail to the GitHub noreply address.
 
